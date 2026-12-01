@@ -1,0 +1,12 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "autolander-gate-spike": {
+      "type": "stdio",
+      "command": "./bin/autolander-shim",
+      "args": [],
+      "env": { "AUTOLANDER_SPIKE_HOST": "chatgpt" },
+      "cwd": "${PLUGIN_ROOT}"
+    }
+  }
+}

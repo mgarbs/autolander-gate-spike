@@ -1,0 +1,56 @@
+{
+  "name": "autolander-gate-spike",
+  "interface": {
+    "displayName": "AutoLander Gate Probe (internal test)"
+  },
+  "plugins": [
+    {
+      "name": "autolander-gate-spike",
+      "source": {
+        "source": "local",
+        "path": "./plugins/autolander-gate-spike"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "autolander-gate-spike-win-x64",
+      "source": {
+        "source": "local",
+        "path": "./plugins/autolander-gate-spike-win-x64"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "autolander-gate-spike-darwin-arm64",
+      "source": {
+        "source": "local",
+        "path": "./plugins/autolander-gate-spike-darwin-arm64"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "autolander-gate-spike-darwin-x64",
+      "source": {
+        "source": "local",
+        "path": "./plugins/autolander-gate-spike-darwin-x64"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

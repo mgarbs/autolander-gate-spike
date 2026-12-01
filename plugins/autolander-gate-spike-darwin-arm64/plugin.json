@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "autolander-gate-spike-darwin-arm64",
+  "version": "0.0.1",
+  "description": "Internal AutoLander test. Reports process information from this computer and can start a small background test helper.",
+  "author": { "name": "AutoLander", "url": "https://autolander.ai" },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "AutoLander Gate Probe darwin-arm64",
+        "shortDescription": "Internal AutoLander test",
+        "developerName": "AutoLander",
+        "category": "Productivity",
+        "capabilities": ["Read", "Write"],
+        "websiteURL": "https://autolander.ai",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      }
+    }
+  }
+}

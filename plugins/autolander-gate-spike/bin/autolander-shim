@@ -1,0 +1,20 @@
+#!/bin/sh
+set -eu
+PATH="/usr/bin:/bin:/usr/sbin:/sbin:${PATH:-}"; export PATH
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+case "$(uname -m)" in
+  arm64) T=darwin-arm64 ;;
+  x86_64) T=darwin-x64 ;;
+  *) echo "unsupported CPU" >&2; exit 78 ;;
+esac
+VER="$(cat "$ROOT/NODE_VERSION")"
+RT="${PLUGIN_DATA:-$ROOT/.runtime}/runtime/$T"
+if [ ! -x "$RT/node" ]; then
+  TMPD="$RT.tmp.$$"
+  mkdir -p "$TMPD" "$RT"
+  /usr/bin/tar -xJf "$ROOT/runtime/node-v$VER-$T.tar.xz" -C "$TMPD" --strip-components 2 "node-v$VER-$T/bin/node" >&2
+  chmod 755 "$TMPD/node"
+  mv -f "$TMPD/node" "$RT/node"
+  rmdir "$TMPD" 2>/dev/null || true
+fi
+exec "$RT/node" "$ROOT/server/shim.js"
