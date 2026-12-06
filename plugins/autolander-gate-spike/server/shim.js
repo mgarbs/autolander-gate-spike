@@ -58,7 +58,14 @@ const util = require('node:util');
 const crypto = require('node:crypto');
 const { execFile, spawnSync } = require('node:child_process');
 
-const IS_MAIN = require.main === module;
+// This file is the program in two ways. Started as `node server/shim.js`, it is require.main.
+// Claude Desktop's built-in Node starts it from its own host script (mcp-runtime/nodeHost.js),
+// which sets process.argv[1] to this file and then loads it with import(), so there require.main
+// is the host script. A program that only requires this file for its parts (every test) is
+// neither. File names are compared resolved, and without case on Windows.
+const sameFile = (a, b) => (process.platform === 'win32' ? a.toLowerCase() === b.toLowerCase() : a === b);
+const IS_MAIN = require.main === module
+  || (typeof process.argv[1] === 'string' && process.argv[1] !== '' && sameFile(path.resolve(process.argv[1]), __filename));
 
 // The text of an error, without the name of its class.
 const reason = (err) => String(err).replace(/^[A-Za-z]*Error: /, '');
